@@ -1,0 +1,29 @@
+{
+  "name": "NCLEX Daily Practice",
+  "short_name": "NCLEX RN",
+  "start_url": "index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#061437",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Student",
+      "short_name": "Student",
+      "url": "index.html"
+    },
+    {
+      "name": "Admin",
+      "short_name": "Admin",
+      "url": "admin.html"
+    }
+  ]
+}

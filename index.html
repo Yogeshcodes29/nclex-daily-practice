@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#061437" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <title>NCLEX Student</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/icon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-role="student">
+    <header class="topbar">
+      <div class="brand-mark" aria-hidden="true">RN</div>
+      <div>
+        <h1>NCLEX Daily Practice</h1>
+        <p>Practice today, confidence tomorrow, pass the NCLEX.</p>
+      </div>
+      <span class="role-badge">Student</span>
+    </header>
+    <main>
+      <section id="studentView" class="view active">
+        <div class="status-strip"><div><span class="eyebrow">Today</span><strong id="studentSetTitle">No set sent yet</strong></div><span id="studentStatus" class="pill muted">Waiting for admin</span></div>
+        <div id="emptyStudent" class="empty-state"><h2>Question abhi locked hai</h2><p>Admin jab set send karega, yahan sirf current questions dikhenge.</p><button id="studentNotifyBtn" class="secondary" type="button">Enable Notifications</button></div>
+        <form id="quizForm" class="question-grid hidden"></form>
+        <section id="resultPanel" class="result-panel hidden" aria-live="polite"></section>
+      </section>
+    </main>
+    <template id="questionTemplate"><article class="question-card"><div class="card-head"><span class="question-number"></span><span class="topic-chip"></span></div><p class="scenario"></p><div class="findings"></div><p class="prompt"></p><div class="options"></div><div class="teaching-row"><div class="mini-box priority"></div><div class="mini-box trick"></div></div></article></template>
+    <script src="app.js"></script>
+  </body>
+</html>

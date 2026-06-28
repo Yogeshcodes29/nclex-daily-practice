@@ -1,0 +1,7 @@
+const CACHE = "nclex-pwa-v4";
+const ASSETS = ["./", "index.html", "admin.html", "styles.css", "app.js", "manifest.webmanifest", "icons/icon.svg"];
+self.addEventListener("install", event => event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting())));
+self.addEventListener("activate", event => event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE).map(key => caches.delete(key)))).then(() => self.clients.claim())));
+self.addEventListener("fetch", event => event.respondWith(caches.match(event.request).then(hit => hit || fetch(event.request))));
+self.addEventListener("push", event => { const data = event.data ? event.data.json() : { title: "NCLEX Practice", body: "New update available", url: "index.html" }; event.waitUntil(self.registration.showNotification(data.title, { body: data.body, icon: "icons/icon.svg", badge: "icons/icon.svg", data: { url: data.url || "index.html" } })); });
+self.addEventListener("notificationclick", event => { event.notification.close(); const url = event.notification.data?.url || "index.html"; event.waitUntil(clients.matchAll({ type: "window", includeUncontrolled: true }).then(list => { for (const client of list) { if (client.url.includes(url) && "focus" in client) return client.focus(); } return clients.openWindow(url); })); });

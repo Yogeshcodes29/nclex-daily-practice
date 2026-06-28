@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#061437" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <title>NCLEX Admin</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/icon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-role="admin">
+    <header class="topbar">
+      <div class="brand-mark" aria-hidden="true">RN</div>
+      <div>
+        <h1>NCLEX Admin</h1>
+        <p>Generate, schedule, send, and review practice sets.</p>
+      </div>
+      <span class="role-badge admin">Admin</span>
+    </header>
+    <main>
+      <section id="adminView" class="view active">
+        <div class="admin-layout">
+          <aside class="admin-panel">
+            <h2>Admin Control</h2>
+            <div class="link-box"><span>Student link to share</span><code id="studentLinkLabel">index.html</code><button id="copyStudentLink" class="secondary" type="button">Copy Student Link</button></div>
+            <section class="control-block"><h3>Daily Schedule</h3><div id="slotEditor" class="slot-editor"></div><button id="saveSlotsBtn" class="secondary" type="button">Save Slots</button><button id="enableNotifyBtn" class="secondary" type="button">Enable Admin Notifications</button><button id="testNotifyBtn" class="secondary" type="button">Test Notification</button></section>
+            <section class="control-block"><h3>Daily Set</h3><label>Set slot<select id="setSlot"></select></label><label>Question count<select id="questionCount"><option value="2">2 questions</option><option value="4">4 questions</option></select></label><label>Topic mode<select id="topicMode"><option value="mixed">Mixed from syllabus</option><option value="selected">Selected topic</option></select></label><label>Selected topic<select id="dailyTopic"></select></label><button id="generateBtn" class="primary" type="button">Generate Draft</button><button id="sendBtn" class="success" type="button">Send To Student</button></section>
+            <section class="control-block"><h3>Instant Practice</h3><label>Topic<select id="instantTopic"></select></label><label>Question count<select id="instantCount"><option value="2">2 questions</option><option value="4">4 questions</option></select></label><button id="instantGenerateBtn" class="primary" type="button">Generate Instant Set</button><button id="instantSendBtn" class="success" type="button">Send Now</button></section>
+            <button id="resetBtn" class="danger" type="button">Clear Today</button>
+          </aside>
+          <section class="draft-area">
+            <div class="section-heading"><div><span class="eyebrow">Review before sending</span><h2 id="draftTitle">Draft questions</h2></div><span id="adminState" class="pill muted">Not sent</span></div>
+            <div id="draftQuestions" class="question-grid"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+    <template id="questionTemplate"><article class="question-card"><div class="card-head"><span class="question-number"></span><span class="topic-chip"></span></div><p class="scenario"></p><div class="findings"></div><p class="prompt"></p><div class="options"></div><div class="teaching-row"><div class="mini-box priority"></div><div class="mini-box trick"></div></div></article></template>
+    <script src="app.js"></script>
+  </body>
+</html>
